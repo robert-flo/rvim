@@ -449,6 +449,13 @@ which_key.add({
 	{ "<leader>y", group = " Yank" },
 	{ "<leader>ya", ":%y+<cr>", desc = "Copy Whole File" },
 	{
+		"<leader>Y",
+		function()
+			require("rvim.utils.editor").copy_absolute_path()
+		end,
+		desc = "Copy Absolute Path",
+	},
+	{
 		"<leader>yb",
 		function()
 			require("rvim.utils.editor").copy_branch_name()

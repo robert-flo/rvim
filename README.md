@@ -217,6 +217,7 @@ Comprehensive clipboard operations integrated with WhichKey and user commands:
 | ✅ **YES** | **`<Space> + yL`** | Normal | `:CopyAbsolutePathWithLine` | **Absolute Path (`:line`)** (e.g. `/path/to/project/file.lua:42`) |
 | ✅ **YES** | **`<Space> + yr`** | Normal | `:CopyRelativePath` | **Relative Path** (without line number) |
 | ✅ **YES** | **`<Space> + yP`** | Normal | `:CopyAbsolutePath` | **Absolute Path** (without line number) |
+| ✅ **YES** | **`<Space> + Y`** | Normal | `copy_absolute_path()` | **Absolute Path** in one key, straight to the OS clipboard `+` (no Yank menu); the fast hand-this-path-to-an-agent move |
 | ✅ **YES** | **`<Space> + yn`** / **`yF`** | Normal | `:CopyFileName` | **File Name** (e.g. `which-key.lua`) |
 | ✅ **YES** | **`<Space> + yd`** | Normal | `:CopyFileDirectory` | **File Directory** path with trailing slash (e.g. `/z/repo/`) |
 | ✅ **YES** | **`<Space> + ya`** | Normal | `:%y+` | **Copy Whole File** into clipboard register `+` |

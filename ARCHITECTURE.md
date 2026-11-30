@@ -164,6 +164,7 @@ Reusable service layer decoupled from plugins:
   - Project root detection via upward directory traversal looking for markers (`.git`, `lua`, `package.json`, `Makefile`, etc.).
   - `open_package_json()`: Opens project `package.json` in a centered 80% width and height floating modal, with buffer-local `<Esc>` / `q` close handlers.
   - `copy_as_codeblock()`: Formats visual selections into GitHub-ready Markdown blocks with language metadata and line numbers (` ```tsx filename="src/App.tsx" line=42 `).
+  - `copy_absolute_path()`: Copies the buffer's absolute path to the system clipboard (`+`), bound single-key at `<leader>Y` (outside the `<leader>y` Yank group) as the fastest way to hand a file path to an agent from any buffer.
   - `delete_hidden_buffers()`: Iterates `vim.api.nvim_list_bufs()`, checks visibility against `vim.api.nvim_list_wins()`, and safely closes inactive unedited buffers.
   - `toggle_formatter()`: Toggles buffer-local variable `vim.b[bufnr].disable_autoformat` (vestigial since format-on-save was removed in 2026-11; kept for `:ToggleFormatter` compatibility).
   - Path permalinks: `yank_relative_path_with_line()` and `yank_absolute_path_with_line()` format paths with standard `#L{line}` suffixes; both accept optional `start_line`/`end_line` to emit ranges (`#L12-L19`), and `copy_relative_path_with_line()` / `copy_absolute_path_with_line()` do the same for `:line` paths (`path:12-19`).
