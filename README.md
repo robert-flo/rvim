@@ -172,7 +172,7 @@ High-productivity single-stroke actions accessible directly at the root of Which
 | **`<Space> + ,`** | `, Buffers` | **Open Buffers** | Ergonomic right-hand buffer picker (`Snacks.picker.buffers`) |
 | **`<Space> + /`** | `/ Search History` | **Search History** | Interactive fuzzy search of past search patterns (`Snacks.picker.search_history`) |
 | **`<Space> + :`** | `: Command History` | **Command History** | Interactive fuzzy search of recent `:` commands (`Snacks.picker.command_history`) |
-| **`<Space> + T`** | `T Tareas & Issues` | **Tareas & Issues** | TAREA-NNN per repo + ISSUE-NNN per home-repo (`utils.tareas`): `Tn`/`Ti` new, `Tt`/`Tii` all, `Ttr`/`Tir` current scope, `To`/`Tc` open/closed, `Te` cycle |
+| **`<Space> + T`** | `T Tareas & Issues` | **Tareas & Issues** | TAREA-NNN per repo + ISSUE-NNN per home-repo (`utils.tareas`): `Tn`/`Ti` new, `Tt`/`Tl` all, `Tr`/`Th` current scope, `To`/`Tc` open/closed, `Te` cycle |
 | **`<Space> + w`** | `w Format & Save` | **Format & Save** | Format active buffer with Conform and write it (`conform.format()` + `:w<CR>`) |
 | **`<Space> + x`** | `x  Format, Save & Quit` | **Format, Save & Quit** | Format active buffer, write all modified buffers and exit Neovim (`:xa<CR>`) |
 | **`<Space> + py`** / **`pY`** | `p / P Paste` | **Safe Paste** | Paste from register `0`, immune to deletions |
@@ -384,11 +384,11 @@ Task notes (`TAREA-NNN.md`) live under `~/z/vaults/rf-tareas/<repo>/`, one folde
 | **`<Space> + Tn`** | **New TAREA** | Quick task note for the current repository |
 | **`<Space> + Ti`** | **New ISSUE** | Pick a home-repo (`HR-*`), creates the issue note for it |
 | **`<Space> + Tt`** | **Tareas: All** | Picker over every repository |
-| **`<Space> + Ttr`** | **Tareas: Current Repo** | Picker scoped to the buffer's repository |
+| **`<Space> + Tr`** | **Tareas: Current Repo** | Picker scoped to the buffer's repository |
 | **`<Space> + To`** | **Tareas: Open** | Backlog and in-progress tasks |
 | **`<Space> + Tc`** | **Tareas: Closed** | Done tasks |
-| **`<Space> + Tii`** | **Issues: All** | Every home-repo, to catch up |
-| **`<Space> + Tir`** | **Issues: Current Home-Repo** | Scoped to the buffer's home-repo; asks which one if there is no context |
+| **`<Space> + Tl`** | **Issues: All** | Every home-repo, to catch up |
+| **`<Space> + Th`** | **Issues: Current Home-Repo** | Scoped to the buffer's home-repo; asks which one if there is no context |
 | **`<Space> + Te`** | **Cycle Status** | `backlog` → `in-progress` → `done`; legacy `idea`/`plan`/`hecha`/`no` migrate one step |
 
 ---

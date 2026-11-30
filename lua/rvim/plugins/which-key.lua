@@ -1172,7 +1172,7 @@ which_key.add({
 		desc = "Tareas: All",
 	},
 	{
-		"<leader>Ttr",
+		"<leader>Tr",
 		function()
 			require("rvim.utils.tareas").list_current("task")
 		end,
@@ -1193,14 +1193,14 @@ which_key.add({
 		desc = "Tareas: Closed (done)",
 	},
 	{
-		"<leader>Tii",
+		"<leader>Tl",
 		function()
 			require("rvim.utils.tareas").list("issue", "all")
 		end,
 		desc = "Issues: All (home-repos)",
 	},
 	{
-		"<leader>Tir",
+		"<leader>Th",
 		function()
 			require("rvim.utils.tareas").list_current("issue")
 		end,
