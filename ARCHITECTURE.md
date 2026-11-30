@@ -63,7 +63,7 @@ rvim/
     │   ├── lualine.lua               # Reactive statusline components (pretty_path, root_dir, macro)
     │   ├── terminal.lua               # Snacks.terminal.toggle wrapper defining :Sterm/:Vterm/:Fterm/:Tterm
     │   └── tabline.lua               # Headless tabline renderer with powerline arrow glyphs
-    │   ├── tareas.lua                # TAREA-NNN (per repo) / ISSUE-NNN (per home-repo) notes: shared status cycle (backlog/in-progress/done) and Snacks pickers
+    │   ├── tareas.lua                # TAREA-NNN (per repo) / ISSUE-NNN (per home-repo) notes: shared status cycle (backlog/in-progress/done) and per-state Snacks pickers
     │
     └── plugins/                      # 📦 LAYER 3: PLUGINS ECOSYSTEM
         ├── init.lua                  # vim.pack.add declaration and submodule orchestrator
@@ -175,7 +175,7 @@ Reusable service layer decoupled from plugins:
   - Last-directory memory: persisted in `stdpath("state")/rvim_elio_dir`; `last()` reopens it, stale or deleted paths are ignored.
   - `vaults()`: opens elio directly at the vaults root (`/z/vaults`), the daily companion of the vaults suite.
   - Repos: `<Space> + eR` opens elio directly at the repos root (`/z-home-repos`) via `open("/z-home-repos")`.
-- **`tareas.lua`**: task notes `TAREA-NNN` under a central root with one subfolder per repository, and issue notes `ISSUE-NNN` under a parallel root with one subfolder per home-repo picked from the `HR-*` directories of `/z-home-repos` (`vim.g.rvim_home_repos_dir`). Both share the first line `Estado: backlog|in-progress|done` (default `backlog`; legacy `idea`/`plan`/`hecha`/`no` still classify and the cycle migrates them), a `Repo:` owner line, and Snacks pickers (all/open/closed, plus current-scope: `Tr` tasks of the current repo, `Th` issues of the current home-repo, and `Td` closed issues) listing `owner · KIND-NNN · status · title`.
+- **`tareas.lua`**: task notes `TAREA-NNN` under a central root with one subfolder per repository (created in the buffer's repo, or in a repo picked from the repos root `/z-home-repos/repos`, `vim.g.rvim_repos_dir`), and issue notes `ISSUE-NNN` under a parallel root with one subfolder per home-repo picked from the `HR-*` directories of `/z-home-repos` (`vim.g.rvim_home_repos_dir`). Both share the first line `Estado: backlog|in-progress|done` (default `backlog`; legacy `idea`/`plan`/`hecha`/`no` still classify and the cycle migrates them), a `Repo:` owner line, and Snacks pickers per state (backlog, in-progress, done) listing `owner · KIND-NNN · status · title`.
 - **`lazygit.lua`**:
   - Preserves `origin_win` before opening LazyGit in a floating terminal.
   - Implements an IPC mechanism using Neovim's active socket (`nvim --server "$NVIM"`). When a file is selected inside LazyGit (`e`), it signals Neovim to refocus `origin_win` and open the file in the existing pane.

@@ -2,14 +2,14 @@
 -- with a shared status and pickers. One subfolder per owner under a central
 -- root, one file per note. The first line "Estado: backlog|in-progress|done"
 -- is the status, cycled from the buffer. Legacy states (idea, plan, hecha, no)
--- still read and classify, and the cycle migrates them to the new set.
+-- still read, classify as their equivalent, and the cycle migrates them.
 
 local STATUS = { "backlog", "in-progress", "done" }
 local DEFAULT = "backlog"
--- Estados legados: el ciclo los lleva a su equivalente en el set nuevo
+-- Estados legados: las listas los clasifican como su equivalente
+local LEGACY = { idea = "backlog", plan = "in-progress", hecha = "done", ["no"] = "done" }
+-- El ciclo migra un legado un paso hacia su equivalente
 local LEGACY_NEXT = { idea = "backlog", plan = "in-progress", hecha = "done", ["no"] = "backlog" }
-local OPEN = { backlog = true, ["in-progress"] = true, idea = true, plan = true }
-local CLOSED = { done = true, hecha = true, ["no"] = true }
 
 local KINDS = {
 	task = {
@@ -47,6 +47,28 @@ end
 --- Home-repos available (subdirectories of the home-repos root), sorted
 function M.home_repos()
 	local r = M.home_repos_root()
+	local out = {}
+	if vim.fn.isdirectory(r) == 0 then
+		return out
+	end
+	for name, t in vim.fs.dir(r) do
+		if t == "directory" then
+			out[#out + 1] = name
+		end
+	end
+	table.sort(out)
+	return out
+end
+
+--- Root where the plain repos live (Tareas: NEW - Choose Repo), overridable
+--- with vim.g.rvim_repos_dir
+function M.repos_root()
+	return vim.g.rvim_repos_dir or "/z-home-repos/repos"
+end
+
+--- Repos available (subdirectories of the repos root), sorted
+function M.repos()
+	local r = M.repos_root()
 	local out = {}
 	if vim.fn.isdirectory(r) == 0 then
 		return out
@@ -108,35 +130,61 @@ local function next_number(dir, pat)
 	return max + 1
 end
 
---- Choose a home-repo with vim.ui.select and run cb(name)
-local function pick_home(prompt, cb)
-	local homes = M.home_repos()
-	if #homes == 0 then
-		return vim.notify(("No hay home-repos en %s"):format(M.home_repos_root()), vim.log.levels.WARN, { title = "Issues" })
+--- Choose one name with vim.ui.select and run cb(name)
+local function pick_one(prompt, names, empty_msg, cb)
+	if #names == 0 then
+		return vim.notify(empty_msg, vim.log.levels.WARN, { title = "Tareas & Issues" })
 	end
-	vim.ui.select(homes, { prompt = prompt }, function(choice)
+	vim.ui.select(names, { prompt = prompt }, function(choice)
 		if choice then
 			cb(choice)
 		end
 	end)
 end
 
---- Create a new note: task in the current repository's subfolder, issue in the
---- chosen home-repo (opts.home skips the selection)
+local function choose_for(kind, cb)
+	if kind == "task" then
+		return pick_one("Repo de la tarea", M.repos(),
+			("No hay repos en %s"):format(M.repos_root()), cb)
+	end
+	return pick_one("Home-repo del issue", M.home_repos(),
+		("No hay home-repos en %s"):format(M.home_repos_root()), cb)
+end
+
+--- Create a new note. Tasks go to the buffer's repository, or to a repo picked
+--- from the repos root with opts.choose; issues go to the buffer's home-repo,
+--- or to a home-repo picked with opts.choose (an issue outside any home-repo
+--- asks). Explicit opts.repo / opts.home skip any selection.
 function M.new(kind, opts)
 	kind = kind or "task"
-	local k = KINDS[kind]
-	local owner
+	opts = opts or {}
+	if opts.repo then
+		return M.create(kind, opts.repo)
+	end
+	if opts.home then
+		return M.create(kind, opts.home)
+	end
+	if opts.choose then
+		return choose_for(kind, function(owner)
+			M.create(kind, owner)
+		end)
+	end
 	if kind == "issue" then
-		owner = opts and opts.home
-		if not owner then
-			return pick_home("Home-repo del issue", function(home)
-				M.new("issue", { home = home })
+		local home = current_home()
+		if not home then
+			vim.notify("No estás dentro de un home-repo; elige uno", vim.log.levels.WARN, { title = "Issues" })
+			return choose_for(kind, function(owner)
+				M.create(kind, owner)
 			end)
 		end
-	else
-		owner = M.repo_name()
+		return M.create(kind, home)
 	end
+	M.create(kind, M.repo_name())
+end
+
+--- Write KIND-NNN in the owner's subfolder and open it, cursor ready to type
+function M.create(kind, owner)
+	local k = KINDS[kind or "task"]
 	local dir = M.root(kind) .. "/" .. owner
 	vim.fn.mkdir(dir, "p")
 	local n = next_number(dir, k.pat)
@@ -265,18 +313,15 @@ function M.items(kind, owner)
 	return out
 end
 
---- Filter items by view: "all" (everything), "open" (backlog/in-progress), "closed" (done)
+--- Filter items by view: "all", or one state ("backlog", "in-progress", "done");
+--- legacy states count as their equivalent
 function M.filter(items, view)
-	if view == "open" then
-		return vim.tbl_filter(function(it)
-			return OPEN[it.status] == true
-		end, items)
-	elseif view == "closed" then
-		return vim.tbl_filter(function(it)
-			return CLOSED[it.status] == true
-		end, items)
+	if not view or view == "all" then
+		return items
 	end
-	return items
+	return vim.tbl_filter(function(it)
+		return (LEGACY[it.status] or it.status) == view
+	end, items)
 end
 
 --- Open the picker: list(kind, view, owner); owner scopes to one folder
@@ -292,22 +337,6 @@ function M.list(kind, view, owner)
 			return { { item.text } }
 		end,
 	})
-end
-
---- Picker scoped to the buffer's context: tasks of the current repository,
---- issues of the current home-repo (issues ask which one if there is none)
-function M.list_current(kind)
-	kind = kind or "task"
-	if kind == "issue" then
-		local home = current_home()
-		if not home then
-			return pick_home("Issues de qué home-repo", function(home)
-				M.list("issue", "all", home)
-			end)
-		end
-		return M.list("issue", "all", home)
-	end
-	M.list("task", "all", M.repo_name())
 end
 
 return M

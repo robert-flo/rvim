@@ -1155,80 +1155,88 @@ which_key.add({
 		function()
 			require("rvim.utils.tareas").new("task")
 		end,
-		desc = "Tareas: New (repo)",
-		icon = { icon = "✔", color = "cyan" },
+		desc = "Tareas: NEW - Current Repo",
+		icon = { icon = "✔", color = "green" },
+	},
+	{
+		"<leader>TN",
+		function()
+			require("rvim.utils.tareas").new("task", { choose = true })
+		end,
+		desc = "Tareas: NEW - Choose Repo",
+		icon = { icon = "✔", color = "green" },
+	},
+	{
+		"<leader>Tb",
+		function()
+			require("rvim.utils.tareas").list("task", "backlog")
+		end,
+		desc = "Tareas: En el Backlog (all)",
+		icon = { icon = "✔", color = "blue" },
+	},
+	{
+		"<leader>Tp",
+		function()
+			require("rvim.utils.tareas").list("task", "in-progress")
+		end,
+		desc = "Tareas: En Progreso (all)",
+		icon = { icon = "✔", color = "yellow" },
+	},
+	{
+		"<leader>Tc",
+		function()
+			require("rvim.utils.tareas").list("task", "done")
+		end,
+		desc = "Tareas: Done (all)",
+		icon = { icon = "✔", color = "grey" },
 	},
 	{
 		"<leader>Ti",
 		function()
 			require("rvim.utils.tareas").new("issue")
 		end,
-		desc = "Issues: New (choose Home-Repo)",
-		icon = { icon = "◆", color = "orange" },
+		desc = "Issues: NEW - Current Home-Repo",
+		icon = { icon = "◆", color = "green" },
 	},
 	{
-		"<leader>Tt",
+		"<leader>TI",
 		function()
-			require("rvim.utils.tareas").list("task", "all")
+			require("rvim.utils.tareas").new("issue", { choose = true })
 		end,
-		desc = "Tareas: All",
-		icon = { icon = "✔", color = "cyan" },
-	},
-	{
-		"<leader>Tr",
-		function()
-			require("rvim.utils.tareas").list_current("task")
-		end,
-		desc = "Tareas: Current Repo",
-		icon = { icon = "✔", color = "cyan" },
-	},
-	{
-		"<leader>To",
-		function()
-			require("rvim.utils.tareas").list("task", "open")
-		end,
-		desc = "Tareas: Open (backlog/in-progress)",
-		icon = { icon = "✔", color = "cyan" },
-	},
-	{
-		"<leader>Tc",
-		function()
-			require("rvim.utils.tareas").list("task", "closed")
-		end,
-		desc = "Tareas: Closed (done)",
-		icon = { icon = "✔", color = "cyan" },
+		desc = "Issues: NEW - Choose Home-Repo",
+		icon = { icon = "◆", color = "green" },
 	},
 	{
 		"<leader>Tl",
 		function()
-			require("rvim.utils.tareas").list("issue", "all")
+			require("rvim.utils.tareas").list("issue", "backlog")
 		end,
-		desc = "Issues: All Home-Repos",
-		icon = { icon = "◆", color = "orange" },
+		desc = "Issues: En el Backlog (all)",
+		icon = { icon = "◆", color = "blue" },
 	},
 	{
-		"<leader>Th",
+		"<leader>Tw",
 		function()
-			require("rvim.utils.tareas").list_current("issue")
+			require("rvim.utils.tareas").list("issue", "in-progress")
 		end,
-		desc = "Issues: Only Current Home-Repo",
-		icon = { icon = "◆", color = "orange" },
+		desc = "Issues: En Progreso (all)",
+		icon = { icon = "◆", color = "yellow" },
 	},
 	{
 		"<leader>Td",
 		function()
-			require("rvim.utils.tareas").list("issue", "closed")
+			require("rvim.utils.tareas").list("issue", "done")
 		end,
-		desc = "Issues: Done (All Home-Repos)",
-		icon = { icon = "◆", color = "orange" },
+		desc = "Issues: Done (all)",
+		icon = { icon = "◆", color = "grey" },
 	},
 	{
 		"<leader>Te",
 		function()
 			require("rvim.utils.tareas").cycle()
 		end,
-		desc = "Cycle Status (Tareas & Issues)",
-		icon = { icon = "↻", color = "grey" },
+		desc = "Cycle Statuses",
+		icon = { icon = "↻", color = "purple" },
 	},
 
 	-- Quit (<leader>q)
