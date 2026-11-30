@@ -122,6 +122,13 @@ which_key.add({
 
 	-- Express Root Actions
 	{
+		"<leader>a",
+		function()
+			require("rvim.utils.editor").copy_absolute_path()
+		end,
+		desc = "Copy Absolute Path",
+	},
+	{
 		"<leader><space>",
 		function()
 			require("rvim.utils.editor").pick_repo_files_and_dirs()

@@ -169,6 +169,7 @@ High-productivity single-stroke actions accessible directly at the root of Which
 | Keymap | Which-Key Label | Action | Description |
 | :--- | :---: | :--- | :--- |
 | **`<Space> + <Space>`** | `🚀 Repo Files & Dirs` | **Repo Files & Dirs** | Search repo root files & dirs (Dirs $\to$ Oil float, Files $\to$ Buffer) |
+| **`<Space> + a`** | `a Copy Absolute Path` | **Copy Absolute Path** | Copy the buffer's absolute path to the OS clipboard (`+`) in one key, no Shift (twin at `<Space> + Y`); the fast hand-this-path-to-an-agent move, a TAREA note included |
 | **`<Space> + ,`** | `, Buffers` | **Open Buffers** | Ergonomic right-hand buffer picker (`Snacks.picker.buffers`) |
 | **`<Space> + /`** | `/ Search History` | **Search History** | Interactive fuzzy search of past search patterns (`Snacks.picker.search_history`) |
 | **`<Space> + :`** | `: Command History` | **Command History** | Interactive fuzzy search of recent `:` commands (`Snacks.picker.command_history`) |
@@ -217,7 +218,7 @@ Comprehensive clipboard operations integrated with WhichKey and user commands:
 | ✅ **YES** | **`<Space> + yL`** | Normal | `:CopyAbsolutePathWithLine` | **Absolute Path (`:line`)** (e.g. `/path/to/project/file.lua:42`) |
 | ✅ **YES** | **`<Space> + yr`** | Normal | `:CopyRelativePath` | **Relative Path** (without line number) |
 | ✅ **YES** | **`<Space> + yP`** | Normal | `:CopyAbsolutePath` | **Absolute Path** (without line number) |
-| ✅ **YES** | **`<Space> + Y`** | Normal | `copy_absolute_path()` | **Absolute Path** in one key, straight to the OS clipboard `+` (no Yank menu); the fast hand-this-path-to-an-agent move |
+| ✅ **YES** | **`<Space> + Y`** | Normal | `copy_absolute_path()` | **Absolute Path** in one key, straight to the OS clipboard `+` (no Yank menu); the fast hand-this-path-to-an-agent move (twin at `<Space> + a`) |
 | ✅ **YES** | **`<Space> + yn`** / **`yF`** | Normal | `:CopyFileName` | **File Name** (e.g. `which-key.lua`) |
 | ✅ **YES** | **`<Space> + yd`** | Normal | `:CopyFileDirectory` | **File Directory** path with trailing slash (e.g. `/z/repo/`) |
 | ✅ **YES** | **`<Space> + ya`** | Normal | `:%y+` | **Copy Whole File** into clipboard register `+` |
