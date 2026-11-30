@@ -377,12 +377,12 @@ Full two-pane code comparison and commit history explorer powered by `codediff.n
 
 #### 🗒️ Tareas & Issues Suite (`<Space> + T`)
 
-Task notes (`TAREA-NNN.md`) live under `~/z/vaults/rf-tareas/<repo>/`, one folder per repository; issue notes (`ISSUE-NNN.md`) live under `~/z/vaults/rf-issues/<home-repo>/`, one folder per home-repo picked from the `HR-*` directories of `/z-home-repos` (overrides: `vim.g.rvim_tasks_dir`, `vim.g.rvim_issues_dir`, `vim.g.rvim_home_repos_dir`). Both share the same states on the first line `Estado:` (default `backlog`), a `Repo:` line naming the owner folder, and the `Te` cycle works on either kind.
+Task notes (`TAREA-NNN.md`) live under `~/z/vaults/rf-tareas/<repo>/`, one folder per repository; issue notes (`ISSUE-NNN.md`) live under `~/z/vaults/rf-issues/<home-repo>/`, one folder per home-repo picked from the `HR-*` directories of `/z-home-repos` (overrides: `vim.g.rvim_tasks_dir`, `vim.g.rvim_issues_dir`, `vim.g.rvim_home_repos_dir`). Both share the same states on the first line `Estado:` (default `backlog`), a `Repo:` line naming the owner folder, and the `Te` cycle works on either kind. The popup icons color-code the suite: a cyan check for tasks, an orange diamond for issues, a grey cycle for `Te`.
 
 | Keymap | Action | Description |
 | :--- | :--- | :--- |
-| **`<Space> + Tn`** | **New TAREA** | Quick task note for the current repository |
-| **`<Space> + Ti`** | **New ISSUE** | Pick a home-repo (`HR-*`), creates the issue note for it |
+| **`<Space> + Tn`** | **Tareas: New** | Quick task note for the current repository |
+| **`<Space> + Ti`** | **Issues: New** | Pick a home-repo (`HR-*`), creates the issue note for it |
 | **`<Space> + Tt`** | **Tareas: All** | Picker over every repository |
 | **`<Space> + Tr`** | **Tareas: Current Repo** | Picker scoped to the buffer's repository |
 | **`<Space> + To`** | **Tareas: Open** | Backlog and in-progress tasks |

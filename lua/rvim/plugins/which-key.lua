@@ -1155,14 +1155,16 @@ which_key.add({
 		function()
 			require("rvim.utils.tareas").new("task")
 		end,
-		desc = "New TAREA (repo)",
+		desc = "Tareas: New (repo)",
+		icon = { icon = "✔", color = "cyan" },
 	},
 	{
 		"<leader>Ti",
 		function()
 			require("rvim.utils.tareas").new("issue")
 		end,
-		desc = "New ISSUE (home-repo)",
+		desc = "Issues: New (home-repo)",
+		icon = { icon = "◆", color = "orange" },
 	},
 	{
 		"<leader>Tt",
@@ -1170,6 +1172,7 @@ which_key.add({
 			require("rvim.utils.tareas").list("task", "all")
 		end,
 		desc = "Tareas: All",
+		icon = { icon = "✔", color = "cyan" },
 	},
 	{
 		"<leader>Tr",
@@ -1177,6 +1180,7 @@ which_key.add({
 			require("rvim.utils.tareas").list_current("task")
 		end,
 		desc = "Tareas: Current Repo",
+		icon = { icon = "✔", color = "cyan" },
 	},
 	{
 		"<leader>To",
@@ -1184,6 +1188,7 @@ which_key.add({
 			require("rvim.utils.tareas").list("task", "open")
 		end,
 		desc = "Tareas: Open (backlog/in-progress)",
+		icon = { icon = "✔", color = "cyan" },
 	},
 	{
 		"<leader>Tc",
@@ -1191,6 +1196,7 @@ which_key.add({
 			require("rvim.utils.tareas").list("task", "closed")
 		end,
 		desc = "Tareas: Closed (done)",
+		icon = { icon = "✔", color = "cyan" },
 	},
 	{
 		"<leader>Tl",
@@ -1198,6 +1204,7 @@ which_key.add({
 			require("rvim.utils.tareas").list("issue", "all")
 		end,
 		desc = "Issues: All (home-repos)",
+		icon = { icon = "◆", color = "orange" },
 	},
 	{
 		"<leader>Th",
@@ -1205,13 +1212,15 @@ which_key.add({
 			require("rvim.utils.tareas").list_current("issue")
 		end,
 		desc = "Issues: Current Home-Repo",
+		icon = { icon = "◆", color = "orange" },
 	},
 	{
 		"<leader>Te",
 		function()
 			require("rvim.utils.tareas").cycle()
 		end,
-		desc = "TAREA: Cycle Status",
+		desc = "Cycle Status (Tareas & Issues)",
+		icon = { icon = "↻", color = "grey" },
 	},
 
 	-- Quit (<leader>q)
