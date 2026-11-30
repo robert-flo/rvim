@@ -1148,35 +1148,63 @@ which_key.add({
 	},
 
 
-	-- Tareas Suite (<leader>T)
-	{ "<leader>T", group = " Tareas" },
+	-- Tareas & Issues Suite (<leader>T)
+	{ "<leader>T", group = " Tareas & Issues" },
 	{
 		"<leader>Tn",
 		function()
-			require("rvim.utils.tareas").new()
+			require("rvim.utils.tareas").new("task")
 		end,
-		desc = "New TAREA",
+		desc = "New TAREA (repo)",
+	},
+	{
+		"<leader>Ti",
+		function()
+			require("rvim.utils.tareas").new("issue")
+		end,
+		desc = "New ISSUE (home-repo)",
 	},
 	{
 		"<leader>Tt",
 		function()
-			require("rvim.utils.tareas").list("all")
+			require("rvim.utils.tareas").list("task", "all")
 		end,
 		desc = "Tareas: All",
 	},
 	{
+		"<leader>Ttr",
+		function()
+			require("rvim.utils.tareas").list_current("task")
+		end,
+		desc = "Tareas: Current Repo",
+	},
+	{
 		"<leader>To",
 		function()
-			require("rvim.utils.tareas").list("open")
+			require("rvim.utils.tareas").list("task", "open")
 		end,
-		desc = "Tareas: Open (idea/plan)",
+		desc = "Tareas: Open (backlog/in-progress)",
 	},
 	{
 		"<leader>Tc",
 		function()
-			require("rvim.utils.tareas").list("closed")
+			require("rvim.utils.tareas").list("task", "closed")
 		end,
-		desc = "Tareas: Closed (done/no)",
+		desc = "Tareas: Closed (done)",
+	},
+	{
+		"<leader>Tii",
+		function()
+			require("rvim.utils.tareas").list("issue", "all")
+		end,
+		desc = "Issues: All (home-repos)",
+	},
+	{
+		"<leader>Tir",
+		function()
+			require("rvim.utils.tareas").list_current("issue")
+		end,
+		desc = "Issues: Current Home-Repo",
 	},
 	{
 		"<leader>Te",

@@ -43,7 +43,7 @@ rvim
 | ✅ **YES** | **`<Space> + q`** | **Force Quit** all buffers without saving (`:qa!`) |
 | ✅ **YES** | **`<Space> + ;x`** / **`ZR`** | **Reload / Restart** Neovim restoring session (`:restart`) |
 | ✅ **YES** | **`<Space> + ;X`** | **Force Restart** Neovim discarding unsaved buffers (`:restart +qall!`) |
-| ✅ **YES** | **`<Space> + T`** | **Tareas** suite: new TAREA per repo, pickers all/open/closed, cycle status (`utils.tareas`) |
+| ✅ **YES** | **`<Space> + T`** | **Tareas & Issues** suite: new TAREA per repo / ISSUE per home-repo, pickers all/open/closed + current-scope, cycle status (`utils.tareas`) |
 | ❌ **NO** | **`;f`** | **Repo Files & Dirs** anchored to repo root (`editor.pick_repo_files_and_dirs`) |
 | ❌ **NO** | **`;M`** | **Repo Markdown Files** (`editor.pick_markdown_files`) |
 | ❌ **NO** | **`;z`** | **Drive /z/** files & directories (`editor.pick_z_drive`) |
@@ -172,7 +172,7 @@ High-productivity single-stroke actions accessible directly at the root of Which
 | **`<Space> + ,`** | `, Buffers` | **Open Buffers** | Ergonomic right-hand buffer picker (`Snacks.picker.buffers`) |
 | **`<Space> + /`** | `/ Search History` | **Search History** | Interactive fuzzy search of past search patterns (`Snacks.picker.search_history`) |
 | **`<Space> + :`** | `: Command History` | **Command History** | Interactive fuzzy search of recent `:` commands (`Snacks.picker.command_history`) |
-| **`<Space> + T`** | `T Tareas` | **Tareas** | Central TAREA-NNN task notes per repo (`utils.tareas`): `Tn` new, `Tt` all, `To` open, `Tc` closed, `Te` cycle status |
+| **`<Space> + T`** | `T Tareas & Issues` | **Tareas & Issues** | TAREA-NNN per repo + ISSUE-NNN per home-repo (`utils.tareas`): `Tn`/`Ti` new, `Tt`/`Tii` all, `Ttr`/`Tir` current scope, `To`/`Tc` open/closed, `Te` cycle |
 | **`<Space> + w`** | `w Format & Save` | **Format & Save** | Format active buffer with Conform and write it (`conform.format()` + `:w<CR>`) |
 | **`<Space> + x`** | `x  Format, Save & Quit` | **Format, Save & Quit** | Format active buffer, write all modified buffers and exit Neovim (`:xa<CR>`) |
 | **`<Space> + py`** / **`pY`** | `p / P Paste` | **Safe Paste** | Paste from register `0`, immune to deletions |
@@ -372,6 +372,24 @@ Full two-pane code comparison and commit history explorer powered by `codediff.n
 | ✅ **YES** | **`<Space> + dv`** | Normal | `:CodeDiff` | **Toggle CodeDiff** interactive two-pane diff viewer |
 | ✅ **YES** | **`<Space> + dh`** | Normal | `:CodeDiff history %` | **File History** Git commit revisions for current file |
 | ✅ **YES** | **`<Space> + dH`** | Normal | `:CodeDiff history` | **Repo History** Git commit revisions across repository |
+
+---
+
+#### 🗒️ Tareas & Issues Suite (`<Space> + T`)
+
+Task notes (`TAREA-NNN.md`) live under `~/z/vaults/rf-tareas/<repo>/`, one folder per repository; issue notes (`ISSUE-NNN.md`) live under `~/z/vaults/rf-issues/<home-repo>/`, one folder per home-repo picked from the `HR-*` directories of `/z-home-repos` (overrides: `vim.g.rvim_tasks_dir`, `vim.g.rvim_issues_dir`, `vim.g.rvim_home_repos_dir`). Both share the same states on the first line `Estado:` (default `backlog`), a `Repo:` line naming the owner folder, and the `Te` cycle works on either kind.
+
+| Keymap | Action | Description |
+| :--- | :--- | :--- |
+| **`<Space> + Tn`** | **New TAREA** | Quick task note for the current repository |
+| **`<Space> + Ti`** | **New ISSUE** | Pick a home-repo (`HR-*`), creates the issue note for it |
+| **`<Space> + Tt`** | **Tareas: All** | Picker over every repository |
+| **`<Space> + Ttr`** | **Tareas: Current Repo** | Picker scoped to the buffer's repository |
+| **`<Space> + To`** | **Tareas: Open** | Backlog and in-progress tasks |
+| **`<Space> + Tc`** | **Tareas: Closed** | Done tasks |
+| **`<Space> + Tii`** | **Issues: All** | Every home-repo, to catch up |
+| **`<Space> + Tir`** | **Issues: Current Home-Repo** | Scoped to the buffer's home-repo; asks which one if there is no context |
+| **`<Space> + Te`** | **Cycle Status** | `backlog` → `in-progress` → `done`; legacy `idea`/`plan`/`hecha`/`no` migrate one step |
 
 ---
 
