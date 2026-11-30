@@ -1163,7 +1163,7 @@ which_key.add({
 		function()
 			require("rvim.utils.tareas").new("issue")
 		end,
-		desc = "Issues: New (home-repo)",
+		desc = "Issues: New (choose Home-Repo)",
 		icon = { icon = "◆", color = "orange" },
 	},
 	{
@@ -1203,7 +1203,7 @@ which_key.add({
 		function()
 			require("rvim.utils.tareas").list("issue", "all")
 		end,
-		desc = "Issues: All (home-repos)",
+		desc = "Issues: All Home-Repos",
 		icon = { icon = "◆", color = "orange" },
 	},
 	{
@@ -1211,7 +1211,15 @@ which_key.add({
 		function()
 			require("rvim.utils.tareas").list_current("issue")
 		end,
-		desc = "Issues: Current Home-Repo",
+		desc = "Issues: Only Current Home-Repo",
+		icon = { icon = "◆", color = "orange" },
+	},
+	{
+		"<leader>Td",
+		function()
+			require("rvim.utils.tareas").list("issue", "closed")
+		end,
+		desc = "Issues: Done (All Home-Repos)",
 		icon = { icon = "◆", color = "orange" },
 	},
 	{

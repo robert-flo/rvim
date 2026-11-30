@@ -383,12 +383,13 @@ Task notes (`TAREA-NNN.md`) live under `~/z/vaults/rf-tareas/<repo>/`, one folde
 | :--- | :--- | :--- |
 | **`<Space> + Tn`** | **Tareas: New** | Quick task note for the current repository |
 | **`<Space> + Ti`** | **Issues: New** | Pick a home-repo (`HR-*`), creates the issue note for it |
+| **`<Space> + Td`** | **Issues: Done** | Closed issues (`Estado: done`) across every home-repo |
 | **`<Space> + Tt`** | **Tareas: All** | Picker over every repository |
 | **`<Space> + Tr`** | **Tareas: Current Repo** | Picker scoped to the buffer's repository |
 | **`<Space> + To`** | **Tareas: Open** | Backlog and in-progress tasks |
 | **`<Space> + Tc`** | **Tareas: Closed** | Done tasks |
-| **`<Space> + Tl`** | **Issues: All** | Every home-repo, to catch up |
-| **`<Space> + Th`** | **Issues: Current Home-Repo** | Scoped to the buffer's home-repo; asks which one if there is no context |
+| **`<Space> + Tl`** | **Issues: All Home-Repos** | Every issue, whatever its status, to catch up |
+| **`<Space> + Th`** | **Issues: Only Current Home-Repo** | Scoped to the buffer's home-repo; asks which one if there is no context |
 | **`<Space> + Te`** | **Cycle Status** | `backlog` → `in-progress` → `done`; legacy `idea`/`plan`/`hecha`/`no` migrate one step |
 
 ---
