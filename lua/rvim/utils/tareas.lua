@@ -339,9 +339,20 @@ function M.list(kind, view, owner)
 	})
 end
 
--- Auto-commit: tras guardar una nota bajo cualquiera de las dos raices, se
--- hace add+commit del repositorio de notas en segundo plano y en silencio.
--- Si la boveda aun no es un repo git, se inicializa en el primer guardado.
+--- Remote of the notes vault (one private repo for both roots); override
+--- with vim.g.rvim_notes_remote
+local function remote_url()
+	return vim.g.rvim_notes_remote or "https://github.com/robert-flo/rf-notes.git"
+end
+
+-- Auto-commit y push: tras guardar una nota bajo cualquiera de las dos raices,
+-- se hace add+commit+push del UNICO repo de boveda (el padre comun de las
+-- raices, p.ej. ~/z/vaults) en segundo plano y en silencio: nada bloquea el
+-- editor y un fallo de red o de credenciales deja el commit local. En el
+-- primer guardado se inicializa la boveda (rama main) con un .gitignore de
+-- lista blanca que solo trackea rf-tareas/ y rf-issues/, y se agrega el
+-- remoto privado. Si la boveda vive dentro de un repo ajeno (un ancestro con
+-- .git), no se toca nada.
 local function autocommit(file)
 	local root
 	for kind in pairs(KINDS) do
@@ -353,12 +364,19 @@ local function autocommit(file)
 	if not root then
 		return
 	end
+	local vault = vim.fs.dirname(root)
 	local name = vim.fn.fnamemodify(file, ":t")
-	vim.system({ "git", "rev-parse", "--show-toplevel" }, { cwd = root }, function(res)
-		local step = res.code == 0 and "git add -A && git commit"
-			or "git init -q && git add -A && git commit"
-		vim.system({ "bash", "-c", step .. " -m 'auto: " .. name .. "'" }, { cwd = root }, function() end)
-	end)
+	local script = table.concat({
+		"cd " .. vim.fn.shellescape(vault) .. " || exit 0",
+		'top="$(git rev-parse --show-toplevel 2>/dev/null)"',
+		'if [ -z "$top" ]; then git init -q -b main 2>/dev/null || git init -q; elif [ "$top" != "$(pwd -P)" ]; then exit 0; fi',
+		'if [ ! -f .gitignore ]; then { echo "/*"; echo "!/.gitignore"; echo "!/rf-tareas/"; echo "!/rf-issues/"; } > .gitignore; fi',
+		'git remote get-url origin >/dev/null 2>&1 || git remote add origin "' .. remote_url() .. '"',
+		"git add -A",
+		"git commit -m 'auto: " .. name .. "' >/dev/null 2>&1 || true",
+		"git push -q origin HEAD >/dev/null 2>&1 || true",
+	}, "\n")
+	vim.system({ "bash", "-c", script }, {}, function() end)
 end
 
 --- Register the BufWritePost auto-commit for note saves (hooked from config/autocmds.lua)
