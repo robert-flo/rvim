@@ -339,5 +339,37 @@ function M.list(kind, view, owner)
 	})
 end
 
+-- Auto-commit: tras guardar una nota bajo cualquiera de las dos raices, se
+-- hace add+commit del repositorio de notas en segundo plano y en silencio.
+-- Si la boveda aun no es un repo git, se inicializa en el primer guardado.
+local function autocommit(file)
+	local root
+	for kind in pairs(KINDS) do
+		local r = vim.fn.expand(M.root(kind))
+		if file:find(r, 1, true) == 1 then
+			root = r
+		end
+	end
+	if not root then
+		return
+	end
+	local name = vim.fn.fnamemodify(file, ":t")
+	vim.system({ "git", "rev-parse", "--show-toplevel" }, { cwd = root }, function(res)
+		local step = res.code == 0 and "git add -A && git commit"
+			or "git init -q && git add -A && git commit"
+		vim.system({ "bash", "-c", step .. " -m 'auto: " .. name .. "'" }, { cwd = root }, function() end)
+	end)
+end
+
+--- Register the BufWritePost auto-commit for note saves (hooked from config/autocmds.lua)
+function M.setup_autocommit()
+	vim.api.nvim_create_autocmd("BufWritePost", {
+		group = vim.api.nvim_create_augroup("rvim_tareas_autocommit", { clear = true }),
+		callback = function(args)
+			autocommit(vim.fn.fnamemodify(args.file, ":p"))
+		end,
+	})
+end
+
 return M
 

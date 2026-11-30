@@ -1163,9 +1163,18 @@ which_key.add({
 
 
 	-- Tareas & Issues Suite (<leader>T)
+	-- banda a: ciclo · banda b-f: tareas · banda m-q: issues
 	{ "<leader>T", group = " Tareas & Issues" },
 	{
-		"<leader>Tn",
+		"<leader>Ta",
+		function()
+			require("rvim.utils.tareas").cycle()
+		end,
+		desc = "Cycle Statuses",
+		icon = { icon = "↻", color = "purple" },
+	},
+	{
+		"<leader>Tb",
 		function()
 			require("rvim.utils.tareas").new("task")
 		end,
@@ -1173,7 +1182,7 @@ which_key.add({
 		icon = { icon = "✔", color = "green" },
 	},
 	{
-		"<leader>TN",
+		"<leader>Tc",
 		function()
 			require("rvim.utils.tareas").new("task", { choose = true })
 		end,
@@ -1181,7 +1190,7 @@ which_key.add({
 		icon = { icon = "✔", color = "green" },
 	},
 	{
-		"<leader>Tb",
+		"<leader>Td",
 		function()
 			require("rvim.utils.tareas").list("task", "backlog")
 		end,
@@ -1189,7 +1198,7 @@ which_key.add({
 		icon = { icon = "✔", color = "blue" },
 	},
 	{
-		"<leader>Tp",
+		"<leader>Te",
 		function()
 			require("rvim.utils.tareas").list("task", "in-progress")
 		end,
@@ -1197,7 +1206,7 @@ which_key.add({
 		icon = { icon = "✔", color = "yellow" },
 	},
 	{
-		"<leader>Tc",
+		"<leader>Tf",
 		function()
 			require("rvim.utils.tareas").list("task", "done")
 		end,
@@ -1205,7 +1214,7 @@ which_key.add({
 		icon = { icon = "✔", color = "grey" },
 	},
 	{
-		"<leader>Ti",
+		"<leader>Tm",
 		function()
 			require("rvim.utils.tareas").new("issue")
 		end,
@@ -1213,7 +1222,7 @@ which_key.add({
 		icon = { icon = "◆", color = "green" },
 	},
 	{
-		"<leader>TI",
+		"<leader>Tn",
 		function()
 			require("rvim.utils.tareas").new("issue", { choose = true })
 		end,
@@ -1221,7 +1230,7 @@ which_key.add({
 		icon = { icon = "◆", color = "green" },
 	},
 	{
-		"<leader>Tl",
+		"<leader>To",
 		function()
 			require("rvim.utils.tareas").list("issue", "backlog")
 		end,
@@ -1229,7 +1238,7 @@ which_key.add({
 		icon = { icon = "◆", color = "blue" },
 	},
 	{
-		"<leader>Tw",
+		"<leader>Tp",
 		function()
 			require("rvim.utils.tareas").list("issue", "in-progress")
 		end,
@@ -1237,20 +1246,12 @@ which_key.add({
 		icon = { icon = "◆", color = "yellow" },
 	},
 	{
-		"<leader>Td",
+		"<leader>Tq",
 		function()
 			require("rvim.utils.tareas").list("issue", "done")
 		end,
 		desc = "Issues: Done (all)",
 		icon = { icon = "◆", color = "grey" },
-	},
-	{
-		"<leader>Te",
-		function()
-			require("rvim.utils.tareas").cycle()
-		end,
-		desc = "Cycle Statuses",
-		icon = { icon = "↻", color = "purple" },
 	},
 
 	-- Quit (<leader>q)

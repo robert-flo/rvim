@@ -46,3 +46,6 @@ vim.filetype.add({
 
 -- Theme refinements (nvim2k-style highlights), re-applied on every colorscheme load
 require("rvim.theme.highlights").setup()
+
+-- Auto-commit silencioso de las bóvedas de tareas e issues
+require("rvim.utils.tareas").setup_autocommit()

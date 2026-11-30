@@ -173,7 +173,7 @@ High-productivity single-stroke actions accessible directly at the root of Which
 | **`<Space> + ,`** | `, Buffers` | **Open Buffers** | Ergonomic right-hand buffer picker (`Snacks.picker.buffers`) |
 | **`<Space> + /`** | `/ Search History` | **Search History** | Interactive fuzzy search of past search patterns (`Snacks.picker.search_history`) |
 | **`<Space> + :`** | `: Command History` | **Command History** | Interactive fuzzy search of recent `:` commands (`Snacks.picker.command_history`) |
-| **`<Space> + T`** | `T Tareas & Issues` | **Tareas & Issues** | TAREA-NNN per repo + ISSUE-NNN per home-repo (`utils.tareas`): `Tn`/`TN` and `Ti`/`TI` new (current or chosen), `Tb`/`Tp`/`Tc` task states, `Tl`/`Tw`/`Td` issue states, `Te` cycle |
+| **`<Space> + T`** | `T Tareas & Issues` | **Tareas & Issues** | TAREA-NNN per repo + ISSUE-NNN per home-repo (`utils.tareas`): `Ta` cycle, `Tb`-`Tf` tasks and `Tm`-`Tq` issues (new ×2, backlog, progress, done), saves auto-commit the vault |
 | **`<Space> + w`** | `w Format & Save` | **Format & Save** | Format active buffer with Conform and write it (`conform.format()` + `:w<CR>`) |
 | **`<Space> + x`** | `x  Format, Save & Quit` | **Format, Save & Quit** | Format active buffer, write all modified buffers and exit Neovim (`:xa<CR>`) |
 | **`<Space> + py`** / **`pY`** | `p / P Paste` | **Safe Paste** | Paste from register `0`, immune to deletions |
@@ -379,21 +379,21 @@ Full two-pane code comparison and commit history explorer powered by `codediff.n
 
 #### 🗒️ Tareas & Issues Suite (`<Space> + T`)
 
-Task notes (`TAREA-NNN.md`) live under `~/z/vaults/rf-tareas/<repo>/`, one folder per repository; issue notes (`ISSUE-NNN.md`) live under `~/z/vaults/rf-issues/<home-repo>/`, one folder per home-repo picked from the `HR-*` directories of `/z-home-repos` (overrides: `vim.g.rvim_tasks_dir`, `vim.g.rvim_issues_dir`, `vim.g.rvim_home_repos_dir`, and `vim.g.rvim_repos_dir` for the repos root `/z-home-repos/repos`). Both share the same states on the first line `Estado:` (default `backlog`), a `Repo:` line naming the owner folder, and the `Te` cycle works on either kind. Each list shows one state across every owner; the popup icons color-code the commands: green for the four `New` entries, blue for the backlog lists, yellow for the in-progress lists, grey for the done lists, purple for the cycle.
+Banded layout: `a` cycles, `b`-`f` is the task band, `m`-`q` is the issue band (creation, backlog, progress, done in alphabetical order inside each band). Task notes (`TAREA-NNN.md`) live under `~/z/vaults/rf-tareas/<repo>/`, one folder per repository; issue notes (`ISSUE-NNN.md`) live under `~/z/vaults/rf-issues/<home-repo>/`, one folder per home-repo picked from the `HR-*` directories of `/z-home-repos` (overrides: `vim.g.rvim_tasks_dir`, `vim.g.rvim_issues_dir`, `vim.g.rvim_home_repos_dir`, and `vim.g.rvim_repos_dir` for the repos root `/z-home-repos/repos`). Both share the same states on the first line `Estado:` (default `backlog`), a `Repo:` line naming the owner folder, and the `Ta` cycle works on either kind. Each list shows one state across every owner; the popup icons color-code the commands: green for the four `New` entries, blue for the backlog lists, yellow for the in-progress lists, grey for the done lists, purple for the cycle. Every save under either root auto-commits the notes vault in the background (the vault is git-inited on the first save if it has no repo yet).
 
 | Keymap | Action | Description |
 | :--- | :--- | :--- |
-| **`<Space> + Tn`** | **Tareas: NEW - Current Repo** | New task note for the buffer's repository |
-| **`<Space> + TN`** | **Tareas: NEW - Choose Repo** | Pick the repo from `/z-home-repos/repos`, creates the task note there |
-| **`<Space> + Tb`** | **Tareas: En el Backlog (all)** | Backlog tasks across every repo |
-| **`<Space> + Tp`** | **Tareas: En Progreso (all)** | In-progress tasks across every repo |
-| **`<Space> + Tc`** | **Tareas: Done (all)** | Done tasks across every repo |
-| **`<Space> + Ti`** | **Issues: NEW - Current Home-Repo** | New issue note in the home-repo the buffer lives in; asks which one if there is no context |
-| **`<Space> + TI`** | **Issues: NEW - Choose Home-Repo** | Pick a home-repo (`HR-*`), creates the issue note there |
-| **`<Space> + Tl`** | **Issues: En el Backlog (all)** | Backlog issues across every home-repo |
-| **`<Space> + Tw`** | **Issues: En Progreso (all)** | In-progress issues across every home-repo |
-| **`<Space> + Td`** | **Issues: Done (all)** | Done issues across every home-repo |
-| **`<Space> + Te`** | **Cycle Statuses** | `backlog` → `in-progress` → `done`; legacy `idea`/`plan`/`hecha`/`no` migrate one step |
+| **`<Space> + Ta`** | **Cycle Statuses** | `backlog` → `in-progress` → `done`; legacy `idea`/`plan`/`hecha`/`no` migrate one step |
+| **`<Space> + Tb`** | **Tareas: NEW - Current Repo** | New task note for the buffer's repository |
+| **`<Space> + Tc`** | **Tareas: NEW - Choose Repo** | Pick the repo from `/z-home-repos/repos`, creates the task note there |
+| **`<Space> + Td`** | **Tareas: En el Backlog (all)** | Backlog tasks across every repo |
+| **`<Space> + Te`** | **Tareas: En Progreso (all)** | In-progress tasks across every repo |
+| **`<Space> + Tf`** | **Tareas: Done (all)** | Done tasks across every repo |
+| **`<Space> + Tm`** | **Issues: NEW - Current Home-Repo** | New issue note in the home-repo the buffer lives in; asks which one if there is no context |
+| **`<Space> + Tn`** | **Issues: NEW - Choose Home-Repo** | Pick a home-repo (`HR-*`), creates the issue note there |
+| **`<Space> + To`** | **Issues: En el Backlog (all)** | Backlog issues across every home-repo |
+| **`<Space> + Tp`** | **Issues: En Progreso (all)** | In-progress issues across every home-repo |
+| **`<Space> + Tq`** | **Issues: Done (all)** | Done issues across every home-repo |
 
 ---
 
