@@ -174,7 +174,7 @@ local dashboard_pane_width = calc_dashboard_width()
 
 -- Use colorscript when installed, otherwise the bundled dependency-free swatch
 local dashboard_colors_cmd = vim.fn.executable("colorscript") == 1 and "colorscript -e square | sed '/^$/d'"
-	or vim.fn.shellescape(vim.fn.stdpath("config") .. "/bin/rvim-dashboard-colors")
+	or vim.fn.shellescape(require("rvim.utils.paths").bin("rvim-dashboard-colors"))
 
 -- Wrapper de Snacks.util.blend: evita nil-fg en DiffAdd con temas transparentes
 local original_blend = Snacks.util.blend
@@ -270,7 +270,7 @@ Snacks.setup({
 				make_key_item(icons.git.Branch, "g", "Lazygit (;g)", ":lua require('rvim.utils.lazygit').open()"),
 				make_key_item(icons.git.Diff, "d", "Code Diff", ":CodeDiff"),
 				make_key_item(icons.ui.Package, "m", "Mason Tools", ":Mason"),
-				make_key_item(icons.ui.Gear, "c", "Config", ":lua Snacks.dashboard.pick('files', { cwd = vim.fn.stdpath('config') })"),
+				make_key_item(icons.ui.Gear, "c", "Config", ":lua Snacks.dashboard.pick('files', { cwd = require('rvim.utils.paths').root() })"),
 				make_key_item(icons.ui.Fire, "z", "Force Quit (q!)", ":q!"),
 				make_key_item(icons.ui.SignOut, "q", "Quit", ":qa"),
 			},
@@ -303,7 +303,7 @@ Snacks.setup({
 				key = "n",
 				icon = " ",
 				section = "terminal",
-				cmd = vim.fn.stdpath("config") .. "/bin/rvim-dashboard-notify",
+				cmd = require("rvim.utils.paths").bin("rvim-dashboard-notify"),
 				height = 7,
 				padding = 1,
 				action = function()
@@ -330,7 +330,7 @@ Snacks.setup({
 				icon = " ",
 				key = "i",
 				section = "terminal",
-				cmd = vim.fn.stdpath("config") .. "/bin/rvim-dashboard-issues",
+				cmd = require("rvim.utils.paths").bin("rvim-dashboard-issues"),
 				height = 8,
 				padding = 1,
 				indent = 2,
@@ -346,7 +346,7 @@ Snacks.setup({
 				title = "Open PRs",
 				key = "P",
 				section = "terminal",
-				cmd = vim.fn.stdpath("config") .. "/bin/rvim-dashboard-prs",
+				cmd = require("rvim.utils.paths").bin("rvim-dashboard-prs"),
 				height = 8,
 				padding = 1,
 				indent = 2,
@@ -361,7 +361,7 @@ Snacks.setup({
 				icon = " ",
 				title = "Git Status & Workspace",
 				section = "terminal",
-				cmd = vim.fn.stdpath("config") .. "/bin/rvim-dashboard-status",
+				cmd = require("rvim.utils.paths").bin("rvim-dashboard-status"),
 				height = 6,
 				padding = 1,
 				indent = 2,
