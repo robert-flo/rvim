@@ -1008,7 +1008,7 @@ which_key.add({
 	{ "<leader>e", group = "󰉋 Explorer & Files" },
 	{ "<leader>ea", "<cmd>b#<cr>", desc = "Alternate File" },
 	{ "<leader>ec", group = "Edit Configs" },
-	{ "<leader>ecc", "<cmd>lua require('pickme').pick('files', { cwd = vim.fn.stdpath('config'), title = 'Neovim Configs' })<cr>", desc = "Neovim Configs" },
+	{ "<leader>ecc", "<cmd>lua require('pickme').pick('files', { cwd = require('rvim.utils.paths').root(), title = 'Neovim Configs' })<cr>", desc = "Neovim Configs" },
 	{ "<leader>eccL", "<cmd>lua require('pickme').pick('files', { cwd = vim.fn.stdpath('state'), title = 'Neovim Logs' })<cr>", desc = "Neovim Logs" },
 	{ "<leader>eccP", "<cmd>lua require('pickme').pick('files', { cwd = vim.fn.stdpath('data') .. '/site/pack', title = 'Neovim Plugins' })<cr>", desc = "Neovim Plugins" },
 	{ "<leader>ecf", "<cmd>edit ~/.config/fish/config.fish<cr>", desc = "Fish Config" },
@@ -1019,14 +1019,14 @@ which_key.add({
 	{
 		"<leader>ecp",
 		function()
-			vim.cmd.edit(vim.fn.stdpath("config") .. "/lua/rvim/plugins/init.lua")
+			vim.cmd.edit(require("rvim.utils.paths").root() .. "/lua/rvim/plugins/init.lua")
 		end,
 		desc = "Plugin List",
 	},
 	{
 		"<leader>ecr",
 		function()
-			vim.cmd.edit(vim.fn.stdpath("config") .. "/lua/rvim/plugins/which-key.lua")
+			vim.cmd.edit(require("rvim.utils.paths").root() .. "/lua/rvim/plugins/which-key.lua")
 		end,
 		desc = "Rvim Keymaps",
 	},
