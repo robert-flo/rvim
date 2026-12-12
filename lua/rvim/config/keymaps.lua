@@ -65,10 +65,10 @@ keymap.set("n", "<leader>bd", function()
 	require("rvim.utils.editor").delete_hidden_buffers()
 end, { desc = "Delete hidden buffers" })
 
--- Theme Cycle (Clavis Light / Solarized Osaka / Onedark)
+-- Theme Cycle (Clavis Light / Solarized Osaka / Onedark / Blade Runner)
 keymap.set("n", "<Leader>QT", function()
 	require("rvim.utils.theme").cycle()
-end, { desc = "Cycle Theme (Light / Osaka / Onedark)", noremap = true, silent = true })
+end, { desc = "Cycle Theme (Light / Osaka / Onedark / Blade Runner)", noremap = true, silent = true })
 
 -- Session / Restart & Quit
 keymap.set("n", "ZR", "<cmd>restart<CR>", { desc = "Reload / Restart Neovim" })

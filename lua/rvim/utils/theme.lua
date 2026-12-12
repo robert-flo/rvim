@@ -1,7 +1,7 @@
 ---@class rvim.utils.theme
 local M = {}
 
-local current_theme ---@type "light"|"osaka"|"onedark"|nil
+local current_theme ---@type "light"|"osaka"|"onedark"|"blade-runner"|nil
 
 --- Get current mode in active Neovim session
 ---@return string "light"|"dark"
@@ -49,7 +49,7 @@ local function load_persisted_theme()
 	local ok, lines = pcall(vim.fn.readfile, theme_state_path())
 	if ok and #lines > 0 then
 		local t = vim.trim(lines[1])
-		if t == "light" or t == "osaka" or t == "onedark" then
+		if t == "light" or t == "osaka" or t == "onedark" or t == "blade-runner" then
 			return t
 		end
 	end
@@ -60,8 +60,8 @@ local function persist_theme(theme)
 	pcall(vim.fn.writefile, { theme }, theme_state_path())
 end
 
---- Apply one of the three rvim themes
----@param theme "light"|"osaka"|"onedark"
+--- Apply one of the rvim themes
+---@param theme "light"|"osaka"|"onedark"|"blade-runner"
 ---@param notify? boolean
 function M.set_theme(theme, notify)
 	if theme == "light" then
@@ -88,6 +88,30 @@ function M.set_theme(theme, notify)
 		vim.cmd([[colorscheme onedark]])
 
 		-- Restaurar Lualine a tema auto / onedark
+		local lualine_ok, lualine = pcall(require, "lualine")
+		if lualine_ok then
+			pcall(lualine.setup, {
+				options = {
+					theme = "auto",
+				},
+			})
+			pcall(lualine.refresh)
+		end
+	elseif theme == "blade-runner" then
+		vim.o.background = "dark"
+		local br_ok, br = pcall(require, "blade-runner")
+		if br_ok then
+			br.setup({
+				rainbow_brackets = true, -- Tree-sitter bracket colors
+				sql_strings = true, -- bold SQL keywords inside strings
+				transparent = false, -- keep false if using Ghostty bloom shader (#141A28 check)
+				terminal_colors = true, -- set vim.g.terminal_color_0..15
+				on_highlights = nil, -- function(highlights, palette) end
+			})
+		end
+		vim.cmd.colorscheme("blade-runner")
+
+		-- Restaurar Lualine a tema auto / blade-runner
 		local lualine_ok, lualine = pcall(require, "lualine")
 		if lualine_ok then
 			pcall(lualine.setup, {
@@ -132,9 +156,9 @@ function M.set_theme(theme, notify)
 	end
 end
 
---- Cycle Clavis Light -> Solarized Osaka -> Onedark -> Clavis Light
+--- Cycle Clavis Light -> Solarized Osaka -> Onedark -> Blade Runner -> Clavis Light
 function M.cycle()
-	local order = { "light", "osaka", "onedark" }
+	local order = { "light", "osaka", "onedark", "blade-runner" }
 	local target = "light"
 	for i, name in ipairs(order) do
 		if current_theme == name then

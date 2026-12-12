@@ -1,9 +1,11 @@
 --- Theme-wide highlight refinements, ported from nvim2k (plugin/after/highlights.lua).
 --- Dark themes (solarized-osaka, onedark) get the block exactly as the nvim2k author
 --- designed and tested it: every background cleared to none, plus fixed search, cursor
---- and visual colors. Clavis Light is left untouched: without changing the terminal
---- (niri) background, clearing backgrounds in light mode would put light text over the
---- terminal's dark background, so the light theme keeps its own opaque values.
+--- and visual colors. Opaque dark themes (blade-runner) keep their own opaque background
+--- (#141A28, required for Ghostty's bloom shader) and native palette untouched. Clavis Light
+--- is left untouched: without changing the terminal (niri) background, clearing backgrounds
+--- in light mode would put light text over the terminal's dark background, so the light
+--- theme keeps its own opaque values.
 local M = {}
 
 local transparent_groups = {
@@ -27,7 +29,8 @@ local dark_colors = {
 	Visual = { bg = "#103070" },
 }
 
-local dark_themes = { ["solarized-osaka"] = true, ["onedark"] = true }
+local dark_themes = { ["solarized-osaka"] = true, ["onedark"] = true, ["blade-runner"] = true }
+local opaque_dark_themes = { ["blade-runner"] = true }
 local light_themes = { ["clavis-light"] = true }
 
 -- Groups the light theme paints with an opaque light float background and that
@@ -41,6 +44,15 @@ local relink_to_float = {
 	{ "WhichKeyTitle", "FloatTitle" },
 	{ "SnacksPickerBorder", "FloatBorder" },
 	{ "SnacksPickerTitle", "FloatBorder" },
+}
+
+-- Subset of float groups not defined by opaque dark themes (e.g. blade-runner defines
+-- FloatTitle and WhichKeyBorder itself, so only the remaining groups are re-linked).
+local opaque_relink_to_float = {
+	{ "WhichKeyNormal", "NormalFloat" },
+	{ "WhichKeyTitle", "FloatTitle" },
+	{ "SnacksPickerBorder", "FloatBorder" },
+	{ "SnacksPickerTitle", "FloatTitle" },
 }
 
 --- Dark mode is decided by the active theme identity; for unknown themes
@@ -72,6 +84,13 @@ function M.apply()
 	end
 
 	if not M.is_dark() then
+		return
+	end
+
+	if opaque_dark_themes[vim.g.colors_name] then
+		for _, pair in ipairs(opaque_relink_to_float) do
+			vim.api.nvim_set_hl(0, pair[1], { link = pair[2] })
+		end
 		return
 	end
 
