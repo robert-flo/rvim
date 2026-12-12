@@ -1276,7 +1276,7 @@ which_key.add({
 		require("rvim.utils.editor").pick_filetype()
 	end, desc = "Change Filetype" },
 	{ "<leader>Qi", "<cmd>lua vim.show_pos()<cr>", desc = "Inspect Position" },
-	{ "<leader>QT", desc = "Cycle Theme (Light / Osaka / Onedark)" },
+	{ "<leader>QT", desc = "Cycle Theme (Light / Osaka / Onedark / Blade Runner)" },
 
 
 	-- Vaults Suite (<leader>v)
